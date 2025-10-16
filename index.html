@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturn Law</title>
+  <style>
+    :root{ --navy:#0A1F44; --orange:#FF6600; --ink:#0D223F; --panel:#F5F7FA; }
+    html,body{margin:0;padding:0}
+    body{font-family: Georgia, 'Times New Roman', Times, serif; color:var(--ink); background:#fff; line-height:1.6}
+    header{position:sticky; top:0; z-index:10; background:#fff; box-shadow:0 1px 0 rgba(13,34,63,0.08)}
+    .wrap{max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px}
+    .logo img{height:56px; width:auto; display:block}
+    nav ul{list-style:none; display:flex; gap:22px; margin:0; padding:0}
+    nav a{text-decoration:none; color:var(--navy); font-weight:600}
+    nav a:hover{color:var(--orange)}
+    .hero{background:var(--navy); color:#fff; text-align:center; padding:96px 20px}
+    .hero h1{font-size:clamp(30px,4vw,48px); margin:0 0 14px}
+    .hero p{max-width:720px; margin:0 auto 22px; color:#E6ECF5}
+    .cta{display:inline-block; background:var(--orange); color:#fff; text-decoration:none; padding:14px 22px; border-radius:8px; font-weight:700}
+    section{padding:56px 20px}
+    h2{text-align:center; color:var(--navy); margin:0 0 28px; font-size:clamp(24px,3vw,34px)}
+    .cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px; max-width:1200px; margin:0 auto}
+    .card{background:#fff; border:1px solid rgba(13,34,63,0.1); border-radius:12px; padding:18px}
+    .card h3{margin:6px 0 8px; color:var(--navy)}
+    .about{background:var(--panel)}
+    .contact-form{max-width:820px; margin:0 auto}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .field{display:flex; flex-direction:column; gap:8px; margin-bottom:14px}
+    label{font-weight:600; color:var(--navy)}
+    input,select,textarea{border:1px solid rgba(13,34,63,0.15); border-radius:10px; padding:12px 14px; font:inherit}
+    .actions{display:flex; align-items:center; gap:14px; margin-top:8px}
+    .hp{position:absolute; left:-9999px}
+    @media (max-width: 720px){ .grid-2{grid-template-columns:1fr} }
+    footer{background:var(--navy); color:#DCE6F5; padding:22px}
+    footer .footer-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; max-width:1200px; margin:0 auto}
+    footer a{color:var(--orange); text-decoration:none; font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Saturn Law home">
+        <img src="saturn-law-logo.safe.svg" alt="Saturn Law logo" />
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#practice">Practice Areas</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <h1>Focused. Fearless. Forward‑Thinking Legal Counsel.</h1>
+      <p>Saturn Law represents artists, businesses, and creative professionals across entertainment, intellectual property, and litigation. We bring clarity to complex matters — from dealmaking to disputes.</p>
+      <a class="cta" href="#contact">Schedule a Consultation</a>
+    </section>
+
+    <section id="practice">
+      <h2>Practice Areas</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Contract Negotiation &amp; Drafting</h3>
+          <p>Recording agreements, producer deals, splits, partnerships — every clause aligned with your goals.</p>
+        </article>
+        <article class="card">
+          <h3>Intellectual Property Protection</h3>
+          <p>Copyrights, trademarks, ownership, and licensing — secure your rights and protect your brand.</p>
+        </article>
+        <article class="card">
+          <h3>Entertainment &amp; Media</h3>
+          <p>Representation for musicians, producers, filmmakers, and talent throughout the creative lifecycle.</p>
+        </article>
+        <article class="card">
+          <h3>Business &amp; Civil Litigation</h3>
+          <p>Strategic, results‑driven advocacy in court and at the negotiation table.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Saturn Law</h2>
+      <div class="wrap">
+        <p>Based in Atlanta, Saturn Law combines creativity with courtroom experience. We advocate for independent professionals, entrepreneurs, and small businesses who demand thoughtful legal strategy and direct communication — not boilerplate advice.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="wrap">
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you" class="contact-form">
+          <input type="hidden" name="form-name" value="contact" />
+          <input type="text" name="bot-field" class="hp" />
+          <div class="grid-2">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" name="phone" type="tel" placeholder="(###) ###-####" />
+            </div>
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="">Select a topic</option>
+                <option>Contract</option>
+                <option>Intellectual Property</option>
+                <option>Entertainment</option>
+                <option>Litigation</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <div class="actions"><button class="cta" type="submit">Send Message</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div>© <script>document.write(new Date().getFullYear())</script> Saturn Law</div>
+      <div>Atlanta, Georgia · <a href="mailto:cleary@saturn-law.com">cleary@saturn-law.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
